@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d19">
+  <meta name="description" content="SOUL CITY — Live another life in a shared anime world.">
+  <title>SOUL CITY | A world of your own</title>
+  <link rel="icon" href="assets/soul-city-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Soul City home">
+      <span class="brand-mark">S</span><span class="brand-name">SOUL <b>CITY</b></span>
+    </a>
+    <div class="topbar-right"><span class="live-dot"></span><span>WORLD SYSTEM</span></div>
+  </header>
+
+  <main id="app">
+    <section class="screen active" id="welcome-screen">
+      <div class="welcome-art">
+        <div class="art-sky"></div><div class="city-silhouette"></div>
+        <div class="art-copy">
+          <p class="eyebrow">YOUR LIFE. YOUR CHOICES. ONE CITY.</p>
+          <h1>LIVE YOUR<br><em>OTHER LIFE.</em></h1>
+          <p class="lead">Enter a living anime world where every player has a story to create.</p>
+          <button class="primary-btn" id="enter-btn">ENTER SOUL CITY <span>↗</span></button>
+          <p class="microcopy">ONLINE WORLD • LIFE SIMULATION • PLAYER-DRIVEN</p>
+        </div>
+        <div class="art-orb orb-one"></div><div class="art-orb orb-two"></div>
+        <div class="scene-caption"><span>01 / THE CITY AWAITS</span><span>REALISTIC ANIME WORLD</span></div>
+      </div>
+    </section>
+
+    <section class="screen" id="signin-screen">
+      <div class="panel narrow">
+        <p class="eyebrow">PLAYER ACCESS / 01</p>
+        <h2>Begin your <em>journey.</em></h2>
+        <p class="muted">Sign in to create your SOUL CITY player profile.</p>
+        <button class="google-btn" id="google-btn"><span class="google-g">G</span> Continue with Google</button>
+        <p class="notice" id="auth-note">Connect your Supabase project to enable Google sign-in.</p>
+        <button class="text-btn" data-go="welcome-screen">Back</button>
+      </div>
+    </section>
+
+    <section class="screen" id="profile-screen">
+      <div class="panel narrow">
+        <p class="eyebrow">PLAYER PROFILE / 02</p>
+        <h2>Who will you <em>be?</em></h2>
+        <p class="muted">Set up the basics for your in-game character.</p>
+        <form id="profile-form">
+          <label>Player name<input id="player-name" maxlength="22" placeholder="Choose a city name" required></label>
+          <div class="form-row">
+            <label>Age<input id="player-age" type="number" min="13" max="99" placeholder="Age" required></label>
+            <label>Gender<select id="player-gender" required><option value="">Choose</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></label>
+          </div>
+          <p class="notice">Age helps set age-appropriate character proportions and experiences. Height and appearance options will be developed in the character creator.</p>
+          <button class="primary-btn full" type="submit">CONTINUE TO CHARACTER CREATION <span>↗</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen" id="avatar-screen">
+      <div class="panel narrow">
+        <p class="eyebrow">CHARACTER CREATION / 03</p>
+        <h2>Your face. Your <em>anime identity.</em></h2>
+        <div class="avatar-placeholder"><div class="avatar-head"></div><div class="avatar-shoulders"></div><span>CHARACTER PREVIEW</span></div>
+        <p class="muted">The planned creator will use optional, consent-based face capture to create a realistic anime-style likeness. You can adjust cosmetics and use in-game masks. Camera capture is not enabled in this starter build.</p>
+        <button class="primary-btn full" id="finish-avatar">CONTINUE TO YOUR APARTMENT <span>↗</span></button>
+        <button class="text-btn" data-go="profile-screen">Back to profile</button>
+      </div>
+    </section>
+
+    <section class="screen" id="apartment-screen">
+      <div class="game-scene apartment-scene">
+        <div class="scene-label"><span>YOUR FIRST HOME</span><span>07:30 AM · SUNNY</span></div>
+        <div class="window-view"><div class="window-sun"></div><div class="window-city"></div></div>
+        <div class="bed"><div class="pillow"></div><div class="blanket"></div><div class="sleeping-person"></div></div>
+        <div class="room-title"><p class="eyebrow">GOOD MORNING, RESIDENT</p><h2>Welcome <em>home.</em></h2><p class="muted">Your life in SOUL CITY begins here.</p></div>
+        <div class="action-stack" id="home-actions"><button class="primary-btn" id="wake-btn">WAKE UP <span>↑</span></button></div>
+        <div class="scene-caption"><span>APARTMENT 08 · RESIDENTIAL DISTRICT</span><span>HOME</span></div>
+      </div>
+    </section>
+
+    <section class="screen" id="city-screen">
+      <div class="city-header">
+        <div><p class="eyebrow">SOUL CITY / OPEN WORLD</p><h2 id="hello-name">Welcome to the <em>city.</em></h2><p class="muted">Choose where your next chapter begins.</p></div>
+        <div class="weather-pill">☀  26° <small>DAYTIME</small></div>
+      </div>
+      <div class="city-hero">
+        <div><span class="eyebrow">THE WORLD IS OPEN</span><h3>Make your<br><em>own story.</em></h3><p>Explore districts, meet people and build your life.</p></div>
+      </div>
+      <h3 class="section-heading">Explore the city</h3>
+      <div class="district-grid">
+        <button class="district-card residential"><span>01 / RESIDENTIAL</span><b>Neighbourhoods</b><small>Homes · Apartments · Parks</small></button>
+        <button class="district-card downtown"><span>02 / COMMERCIAL</span><b>Downtown</b><small>Shops · Banks · Hotels</small></button>
+        <button class="district-card sports"><span>03 / SPORTS</span><b>Arena District</b><small>Wrestling · Racing · Sports</small></button>
+        <button class="district-card academy"><span>04 / TRAINING</span><b>Academy District</b><small>Police · Military · Education</small></button>
+      </div>
+      <h3 class="section-heading">Your opportunities</h3>
+      <div class="career-strip">
+        <button class="career-tile" data-career="Police"><span>✦</span><b>Police</b><small>Law & response</small></button>
+        <button class="career-tile" data-career="Security"><span>⬡</span><b>Security</b><small>Protection duties</small></button>
+        <button class="career-tile" data-career="Military"><span>⌖</span><b>Military</b><small>Major operations</small></button>
+        <button class="career-tile" data-career="Criminal"><span>◈</span><b>Criminal</b><small>Crime & conflict</small></button>
+        <button class="career-tile" data-career="Sports & Racing"><span>♜</span><b>Sports & Racing</b><small>Player challenges</small></button>
+        <button class="career-tile" data-career="Mind Games"><span>◇</span><b>Mind Games</b><small>Boards & cards</small></button>
+      </div>
+      <nav class="bottom-nav">
+        <button class="nav-item selected">⌂<small>City</small></button>
+        <button class="nav-item" id="career-nav">✦<small>Careers</small></button>
+        <button class="nav-item" id="profile-nav">◉<small>Profile</small></button>
+      </nav>
+    </section>
+
+    <section class="screen" id="career-screen">
+      <div class="panel">
+        <button class="text-btn" data-go="city-screen">← Back to city</button>
+        <p class="eyebrow">CAREER EXCHANGE</p><h2>Find your <em>place.</em></h2>
+        <p class="muted">Choose a path. Active careers will have player-versus-player missions, duties and progression.</p>
+        <div class="career-list">
+          <article><span class="career-icon">✦</span><div><b>Police Department</b><small>Patrol, investigate, pursue and respond to crime.</small></div><strong>ACTIVE</strong></article>
+          <article><span class="career-icon">⬡</span><div><b>Security Services</b><small>Guard locations, protect VIPs and escort people.</small></div><strong>ACTIVE</strong></article>
+          <article><span class="career-icon">⌖</span><div><b>Military</b><small>Training, defence and major-threat operations.</small></div><strong>ACTIVE</strong></article>
+          <article><span class="career-icon">◈</span><div><b>Criminal Organisations</b><small>Player-driven crime missions and organised groups.</small></div><strong>ACTIVE</strong></article>
+          <article><span class="career-icon">♜</span><div><b>Sports & Racing</b><small>Wrestling, boxing, racing, football and tournaments.</small></div><strong>COMPETE</strong></article>
+          <article><span class="career-icon">◇</span><div><b>Mind Games</b><small>Chess, checkers, Ludo and card competitions.</small></div><strong>COMPETE</strong></article>
+        </div>
+        <div class="info-note">Teachers, doctors, chefs, accountants, engineers, hotel staff, shop assistants and other everyday professions will initially be operated by city NPCs.</div>
+      </div>
+    </section>
+
+    <section class="screen" id="profile-view-screen">
+      <div class="panel narrow"><button class="text-btn" data-go="city-screen">← Back to city</button><p class="eyebrow">PLAYER PROFILE</p><h2 id="profile-title">Your <em>identity.</em></h2><div class="profile-card"><div class="profile-avatar">SC</div><div><b id="profile-display-name">New Resident</b><small id="profile-details">SOUL CITY resident</small></div></div><button class="text-btn" id="signout-btn">Sign out</button></div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
