@@ -18,6 +18,7 @@
       <p class="eyebrow">YOUR LIFE. YOUR CHOICES. ONE CITY.</p>
       <h1>LIVE YOUR<br><em>OTHER LIFE.</em></h1>
       <p>Enter a living anime world where every player has a story to create.</p>
+      <p class="startup-microcopy">ONLINE WORLD • LIFE SIMULATION • PLAYER-DRIVEN</p>
     </div>
 
     <div class="startup-logo-stage">
