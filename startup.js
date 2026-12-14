@@ -237,6 +237,7 @@
   window.SOUL_STARTUP = {
     setProgress,
     waitForConnection,
+    isConnected: () => state.connected,
     reveal,
     finish,
     restricted,
